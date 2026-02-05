@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibidh Bhandara | Birthday Website Creator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{--accent:#00ff6a;--bg:#000;--card:#111}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial,sans-serif}
+body{background:var(--bg);color:#fff;overflow-x:hidden}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  z-index:10000;
+}
+.loader-box{
+  text-align:center;
+}
+.loader-box div{
+  width:14px;height:14px;background:var(--accent);
+  display:inline-block;border-radius:50%;
+  animation:bounce 1.2s infinite ease-in-out both;
+}
+.loader-box div:nth-child(2){animation-delay:.2s}
+.loader-box div:nth-child(3){animation-delay:.4s}
+@keyframes bounce{
+  0%,80%,100%{transform:scale(0)}
+  40%{transform:scale(1)}
+}
+
+/* HERO */
+.hero{padding:90px 20px 40px;text-align:center}
+.profile{
+  width:180px;height:180px;border-radius:50%;
+  padding:6px;margin:auto;
+  background:linear-gradient(120deg,#00ff6a,#00bfff,#00ff6a);
+}
+.profile img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.hero h1{margin:25px 0 10px;font-size:40px}
+.hero span{color:var(--accent)}
+.badge{
+  padding:10px 22px;border-radius:30px;
+  background:#0c0c0c;border:1px solid #333;
+  display:inline-block;margin-bottom:25px;
+}
+
+/* MUSIC */
+.music-btn{
+  padding:14px 36px;border-radius:40px;
+  border:2px solid var(--accent);
+  color:var(--accent);background:transparent;
+  font-weight:bold;cursor:pointer;margin-bottom:25px;
+}
+
+/* SOCIAL LINKS */
+.social{
+  display:flex;justify-content:center;gap:20px;margin:30px 0;
+}
+.social a{
+  width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:22px;transition:transform 0.2s;
+}
+.social a:hover{transform:scale(1.15);}
+.fb{background:#1877F2;}
+.ig{background:radial-gradient(circle at 30% 110%, #fdf497, #fd5949, #d6249f, #285AEB);}
+.tt{background:#000;border:1px solid #555;}
+.mail{background:#EA4335;}
+
+/* ORDER */
+.order{
+  background:#0e0e0e;padding:35px;
+  border-radius:24px;max-width:620px;
+  margin:30px auto;border:2px solid var(--accent);
+}
+.order input,.order textarea{
+  width:100%;padding:15px;margin-bottom:16px;
+  background:#000;border:1px solid #444;
+  border-radius:12px;color:#fff;
+}
+.order button{
+  width:100%;padding:18px;border:none;
+  border-radius:50px;background:var(--accent);
+  color:#000;font-weight:bold;cursor:pointer;
+}
+
+/* SECTIONS */
+section{padding:90px 25px;max-width:1200px;margin:auto}
+.title{text-align:center;font-size:34px;color:var(--accent);margin-bottom:40px}
+
+/* ABOUT */
+.about{
+  background:#111;padding:35px;border-radius:20px;
+  text-align:center;line-height:1.7;
+}
+
+/* WHY */
+.why{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;
+}
+.why div{
+  background:#0e0e0e;padding:30px;border-radius:20px;text-align:center;
+}
+.why i{font-size:34px;color:var(--accent);margin-bottom:15px}
+
+/* DEMOS */
+.demos{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.demo{background:#111;border-radius:20px;overflow:hidden}
+.demo img{width:100%;height:200px;object-fit:cover}
+.demo div{padding:18px}
+
+/* REVIEWS */
+.reviews{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.review{
+  background:#0e0e0e;padding:25px;border-radius:20px;
+}
+.review h4{color:var(--accent)}
+.stars{color:#FFD700}
+
+/* REVIEW FORM */
+.review-form{
+  max-width:500px;margin:50px auto;
+  background:#0e0e0e;padding:30px;border-radius:20px;
+}
+.review-form input,
+.review-form textarea,
+.review-form select{
+  width:100%;padding:14px;margin-bottom:16px;
+  background:#000;border:1px solid #444;border-radius:12px;color:#fff;
+}
+.review-form button{
+  width:100%;padding:16px;border:none;border-radius:50px;
+  background:var(--accent);color:#000;font-weight:bold;cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;bottom:20px;left:20px;
+  background:#0e0e0e;padding:14px 18px;
+  border-radius:14px;font-size:14px;
+  box-shadow:0 0 20px rgba(0,255,106,.3);
+  animation:pop 4s forwards;z-index:9999;
+}
+@keyframes pop{
+  0%{opacity:0;transform:translateY(20px)}
+  10%{opacity:1;transform:none}
+  90%{opacity:1}
+  100%{opacity:0}
+}
+
+/* CONFETTI */
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+.confetti{
+  position:fixed;top:-20px;width:10px;height:10px;
+  border-radius:50%;z-index:9999;pointer-events:none;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:30px;border-top:1px solid #222;opacity:.8}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-box">
+    <div></div><div></div><div></div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="profile">
+    <img src="https://i.postimg.cc/G2nwbLw9/1000011950-modified.png">
+  </div>
+  <h1>Bibidh <span>Bhandara</span></h1>
+  <div class="badge">🎂 Birthday Website Creator • 24hr Delivery</div>
+
+  <button class="music-btn" id="musicBtn">🎵 Tap to Play Music</button>
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/eik5mn.mp3">
+  </audio>
+
+  <!-- Social Media Links Added Here -->
+  <div class="social">
+    <a href="https://www.facebook.com/share/1C28rTxBJb/" target="_blank" class="fb"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/golu_bbe_1" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@melody_golu" target="_blank" class="tt"><i class="fab fa-tiktok"></i></a>
+    <a href="mailto:bibidhbhandaraxettri@gmail.com" class="mail"><i class="fas fa-envelope"></i></a>
+  </div>
+
+  <div class="order">
+    <h3>🎁 ORDER NOW</h3>
+    <input id="cname" placeholder="Your Name *">
+    <input id="forName" placeholder="Birthday Person Name *">
+    <textarea id="details" placeholder="Message / Theme / Special Requests"></textarea>
+    <button onclick="sendOrder()">Order via WhatsApp</button>
+  </div>
+</div>
+
+<section>
+  <h2 class="title">About Me</h2>
+  <div class="about">
+    I create emotional & modern <b>Birthday Websites</b> 🎉<br>
+    Personalized music, animation & love ❤️
+  </div>
+</section>
+
+<section>
+  <h2 class="title">Why Choose Me?</h2>
+  <div class="why">
+    <div><i class="fas fa-bolt"></i><p>24hr Delivery</p></div>
+    <div><i class="fas fa-heart"></i><p>Emotional Touch</p></div>
+    <div><i class="fas fa-mobile-alt"></i><p>Mobile Friendly</p></div>
+    <div><i class="fas fa-star"></i><p>Trusted Seller</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="title">Demo Websites</h2>
+  <div class="demos">
+    <div class="demo"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce"><div>For Riya 🎂</div></div>
+    <div class="demo"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176"><div>For Aman 🎉</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="title">Customer Reviews ❤️ (Real-time)</h2>
+  <div class="reviews" id="reviewList">
+    <!-- Static fallback reviews -->
+    <div class="review"><h4>Ramesh K.</h4><p>Delivered fast 🔥</p><div class="stars">⭐⭐⭐⭐⭐</div></div>
+    <div class="review"><h4>Sita Sharma</h4><p>Very emotional website 😭</p><div class="stars">⭐⭐⭐⭐⭐</div></div>
+  </div>
+
+  <!-- Review Submission Form -->
+  <div class="review-form">
+    <input id="rname" placeholder="Your Name *" required>
+    <textarea id="rmsg" placeholder="Your Review *" rows="3" required></textarea>
+    <select id="rstar">
+      <option value="5">⭐⭐⭐⭐⭐</option>
+      <option value="4">⭐⭐⭐⭐</option>
+      <option value="3">⭐⭐⭐</option>
+      <option value="2">⭐⭐</option>
+      <option value="1">⭐</option>
+    </select>
+    <button onclick="submitReview()">Submit Review</button>
+  </div>
+</section>
+
+<footer>© 2026 Bibidh Bhandara • Made with ❤️ in Nepal</footer>
+
+<!-- Firebase SDK (Firestore) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvi6Z5vwVbOIMyPeoUVdYFA0hi0KJ6B98",
+    authDomain: "bibidh-thumbnail-reviews.firebaseapp.com",
+    projectId: "bibidh-thumbnail-reviews",
+    storageBucket: "bibidh-thumbnail-reviews.firebasestorage.app",
+    messagingSenderId: "897794898330",
+    appId: "1:897794898330:web:26b4ce92bd9d7167732223"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const reviewList = document.getElementById("reviewList");
+
+  const q = query(collection(db, "reviews"), orderBy("time", "desc"));
+  onSnapshot(q, (snapshot) => {
+    document.querySelectorAll('.review.dynamic').forEach(el => el.remove());
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const div = document.createElement("div");
+      div.className = "review dynamic";
+      div.innerHTML = `
+        <h4>${data.name}</h4>
+        <p>${data.msg}</p>
+        <div class="stars">${"⭐".repeat(data.star)}</div>
+      `;
+      reviewList.prepend(div);
+    });
+  });
+
+  window.submitReview = async () => {
+    const name = document.getElementById("rname").value.trim();
+    const msg = document.getElementById("rmsg").value.trim();
+    const star = parseInt(document.getElementById("rstar").value);
+
+    if (!name || !msg) return alert("Name र Review लेख्नुहोस्!");
+
+    try {
+      await addDoc(collection(db, "reviews"), {
+        name,
+        msg,
+        star,
+        time: serverTimestamp()
+      });
+      alert("Review पठाइयो! धन्यवाद ❤️");
+      document.getElementById("rname").value = "";
+      document.getElementById("rmsg").value = "";
+      document.getElementById("rstar").value = "5";
+    } catch (e) {
+      alert("Error: " + e.message);
+    }
+  };
+</script>
+
+<script>
+// Loader hide
+window.onload = () => setTimeout(() => document.getElementById("loader").style.display = "none", 800);
+
+// Music + Confetti (fixed for reliable trigger)
+const musicBtn = document.getElementById("musicBtn");
+const audio = document.getElementById("bgMusic");
+let playing = false;
+
+musicBtn.onclick = () => {
+  if (!playing) {
+    audio.play().then(() => {
+      musicBtn.innerText = "⏸ Pause Music";
+      // Small delay helps mobile rendering after audio promise
+      setTimeout(confetti, 100);
+      playing = true;
+    }).catch(err => {
+      console.log("Audio play failed:", err);
+      alert("Tap again or allow autoplay/sound in browser settings!");
+    });
+  } else {
+    audio.pause();
+    musicBtn.innerText = "🎵 Play Music";
+    playing = false;
+  }
+};
+
+function confetti() {
+  const colors = ["#00ff6a", "#FFD700", "#FF477E", "#00bfff", "#FF0A54", "#FFFFFF"];
+  for (let i = 0; i < 100; i++) {  // More particles for better effect
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width = (Math.random() * 12 + 6) + "px";
+    c.style.height = c.style.width;
+    c.style.opacity = Math.random() * 0.7 + 0.3;
+    c.style.transform = `rotate(${Math.random() * 360}deg)`;
+    c.style.animation = `fall ${Math.random() * 4 + 3}s linear forwards`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 7000);
+  }
+}
+
+// WhatsApp order
+function sendOrder() {
+  const cname = document.getElementById("cname").value.trim();
+  const forName = document.getElementById("forName").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  if (!cname || !forName) return alert("Name required!");
+
+  const msg = `🎂 Birthday Website Order\nFrom: ${cname}\nFor: \( {forName}\n \){details ? "Details: " + details : ""}`;
+  window.open(`https://wa.me/9779767253742?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+// Fake popups
+const pops = [
+  "Ramesh just ordered 🎂",
+  "Sita left a 5⭐ review",
+  "New order from Kathmandu 🔥",
+  "Aman booked birthday website 🎉"
+];
+setInterval(() => {
+  const p = document.createElement("div");
+  p.className = "popup";
+  p.innerText = pops[Math.floor(Math.random() * pops.length)];
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 4000);
+}, 8000);
+</script>
+
+</body>
+</html>
